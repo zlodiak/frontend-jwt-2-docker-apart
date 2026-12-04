@@ -33,7 +33,7 @@ export class AuthService {
 
   refreshToken(): Observable<TokenResponse> {
     const refreshToken = localStorage.getItem('refreshToken');
-    return this.http.post<TokenResponse>('http://localhost:3000/refresh-token', { refreshToken }, { withCredentials: true }).pipe(
+    return this.http.post<TokenResponse>('http://localhost:3000/api/refresh-token', { refreshToken }, { withCredentials: true }).pipe(
       tap((token) => this.saveaccessToken(token.accessToken))
     );
   }
@@ -50,7 +50,7 @@ export class AuthService {
       return new Observable((observer) => observer.next(null));
     }
     return this.http
-      .get<AuthMeResponse>('http://localhost:3000/auth/me', {
+      .get<AuthMeResponse>('http://localhost:3000/api/auth/me', {
         headers: { Authorization: `Bearer ${token}` },
       })
       .pipe(
@@ -62,7 +62,7 @@ export class AuthService {
   }
 
   logout(): void {
-    this.http.post('http://localhost:3000/logout', {}, { withCredentials: true }).subscribe({
+    this.http.post('http://localhost:3000/api/logout', {}, { withCredentials: true }).subscribe({
       complete: () => {
         localStorage.removeItem('accessToken');
         this.setUser(null);

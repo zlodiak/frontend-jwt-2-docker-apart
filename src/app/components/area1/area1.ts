@@ -17,7 +17,7 @@ export class Area1 implements OnInit {
   error: any;
 
   ngOnInit(): void {
-    this.http.get('http://localhost:3000/area1').subscribe({
+    this.http.get('http://localhost:3000/api/area1').subscribe({
       next: (response: any) => {
         this.data = response;
         this.cdr.markForCheck();

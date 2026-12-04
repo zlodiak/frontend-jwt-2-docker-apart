@@ -1,0 +1,14 @@
+services:
+  frontend:
+    build: .
+    container_name: angular-frontend
+    restart: always
+    ports:
+      - "4200:80" # Или любой свободный порт, например "4200:80"
+    networks:
+      - existing-backend-network
+
+networks:
+  existing-backend-network:
+    name: backend-jwt-1_default
+    external: true

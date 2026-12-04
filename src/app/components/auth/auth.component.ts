@@ -62,7 +62,7 @@ export class AuthComponent implements OnInit {
 
     if (this.authForm.valid) {
       this.http.post<TokenResponse>(
-        'http://localhost:3000/login', 
+        'http://localhost:3000/api/login', 
         this.authForm.value,
         { withCredentials: true }
       )

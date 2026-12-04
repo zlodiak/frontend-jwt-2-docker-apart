@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class MessagesService {
-  private apiUrl = 'http://localhost:3000/messages';
+  private apiUrl = 'http://localhost:3000/api/messages';
 
   constructor(private http: HttpClient) {}
 
@@ -50,6 +50,6 @@ export class MessagesService {
       withCredentials: true,
       responseType: 'text'
     };
-    return this.http.patch('http://localhost:3000/images/' + themeId, file);
+    return this.http.patch('http://localhost:3000/api/images/' + themeId, file);
   }
 }

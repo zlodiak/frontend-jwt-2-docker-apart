@@ -6,7 +6,7 @@ import { BehaviorSubject, Observable, catchError, forkJoin, map, mergeMap, of } 
   providedIn: 'root'
 })
 export class ThemesService {
-  private apiUrl = 'http://localhost:3000/themes';
+  private apiUrl = 'http://localhost:3000/api/themes';
   private themesSubject = new BehaviorSubject<any[]>([]);
 
   constructor(private http: HttpClient) {}
@@ -26,7 +26,7 @@ export class ThemesService {
         const imageRequests = themes.map(theme => {
           return theme.image
             ? this.http
-                .get(`http://localhost:3000/themes/image/${theme.image}`, { responseType: 'blob' })
+                .get(`http://localhost:3000/api/themes/image/${theme.image}`, { responseType: 'blob' })
                 .pipe(catchError(() => of(null)))
             : of(null);
         });
